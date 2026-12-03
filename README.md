@@ -18,6 +18,8 @@ Hands-Free Healthcare / Emergency Triage: Paramedics or clinic workers log vital
 
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/0955917c-6a8f-4037-9e2f-f18265d7d381" />
 
+
+
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                        CLIENT LAYER (Web / Mobile / Edge)               │
 │  ┌──────────────────────┐   ┌──────────────────────┐   ┌─────────────┐  │
@@ -45,6 +47,7 @@ Hands-Free Healthcare / Emergency Triage: Paramedics or clinic workers log vital
 │  • Affective Dialog & 70+ Languages   │ │  • Google Search Grounding    │
 │  • Non-Blocking Function Calling      │ │  • SMS / WhatsApp / Email     │
 └───────────────────────────────────────┘ └───────────────────────────────┘
+
 
 Key Architectural Decisions
 Server-to-Server Proxy Pattern: Have the client connect via WebSocket to your backend (e.g., FastAPI on Google Cloud Run), which maintains the authenticated WebSocket session to Gemini. This protects your API keys, enforces rate limits, and lets your backend securely execute database/API tool calls.
