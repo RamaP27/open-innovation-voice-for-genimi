@@ -18,6 +18,36 @@ Hands-Free Healthcare / Emergency Triage: Paramedics or clinic workers log vital
 
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/0955917c-6a8f-4037-9e2f-f18265d7d381" />
 
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│                        CLIENT LAYER (Web / Mobile / Edge)               │
+│  ┌──────────────────────┐   ┌──────────────────────┐   ┌─────────────┐  │
+│  │ Mic (16kHz PCM Audio)│   │ Camera / Screen Feed │   │ Speaker     │  │
+│  │                      │   │ (JPEG <= 1 FPS)      │   │ (24kHz PCM) │  │
+│  └──────────┬───────────┘   └──────────┬───────────┘   └──────▲──────┘  │
+└─────────────┼──────────────────────────┼──────────────────────┼─────────┘
+              │ (1) Full-Duplex WebSocket (WSS)                 │
+              ▼                                                 │
+┌─────────────────────────────────────────────────────────────────────────┐
+│                  ORCHESTRATION LAYER (Cloud Run / FastAPI)              │
+│  ┌───────────────────────────────────────────────────────────────────┐  │
+│  │  Bidirectional Stream Relay & Session State (Google ADK / SDK)    │  │
+│  │   • Decouples Upstream (User Audio/Video) & Downstream (AI Audio) │  │
+│  │   • Handles Barge-In / Interruption Signals                       │  │
+│  │   • Intercepts Tool / Function Call Payloads                      │  │
+│  └──────────────────┬─────────────────────────────┬──────────────────┘  │
+└─────────────────────┼─────────────────────────────┼─────────────────────┘
+                      │ (2) Stateful WSS            │ (3) Tool Execution
+                      ▼                             ▼
+┌───────────────────────────────────────┐ ┌───────────────────────────────┐
+│      GOOGLE GEMINI LIVE API           │ │   ENTERPRISE ACTION LAYER     │
+│  • Model: gemini-3.8-live             │ │  • CRM / Ticketing / ERP APIs │
+│  • Native Audio-In / Audio-Out        │ │  • BigQuery / Firestore RAG   │
+│  • Affective Dialog & 70+ Languages   │ │  • Google Search Grounding    │
+│  • Non-Blocking Function Calling      │ │  • SMS / WhatsApp / Email     │
+└───────────────────────────────────────┘ └───────────────────────────────┘
+```
+
 
 
 ┌─────────────────────────────────────────────────────────────────────────┐
